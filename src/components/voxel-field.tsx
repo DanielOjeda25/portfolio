@@ -8,7 +8,7 @@ const LOW = new THREE.Color("#36505a");
 const MID = new THREE.Color("#5f9aa0");
 const HIGH = new THREE.Color("#ff9a4d");
 
-/** Isometric field of cubes. Waves move through it and the pointer raises a hill. */
+/** Isometric field of cubes: it rises on load, the pointer raises a hill and a click sends out a ring. */
 export default function VoxelField({ label }: { label: string }) {
   const host = useRef<HTMLDivElement>(null);
 
@@ -51,7 +51,17 @@ export default function VoxelField({ label }: { label: string }) {
     const floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.5);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    let start = -1;
+    let lastMove = -10;
+    let now = 0;
+    let rings: { x: number; z: number; at: number }[] = [];
+
     const draw = (t: number) => {
+      now = t;
+      if (start < 0) start = t;
+      // Nobody is pointing (or it is a touch screen): the hill wanders on its own.
+      if (!reduced && t - lastMove > 3) target.set(Math.sin(t * 0.45) * 7, 0, Math.cos(t * 0.33) * 7);
+      rings = rings.filter((ring) => t - ring.at < 3);
       focus.lerp(target, 0.06);
       const half = (GRID - 1) / 2;
       for (let x = 0; x < GRID; x++) {
@@ -61,7 +71,15 @@ export default function VoxelField({ label }: { label: string }) {
           const wave = Math.sin(px * 0.34 + t * 0.8) * 0.8 + Math.cos(pz * 0.29 - t * 0.6) * 0.8;
           const d2 = (px - focus.x) ** 2 + (pz - focus.z) ** 2;
           const hill = 4.6 * Math.exp(-d2 / 16);
-          const h = Math.max(0.3, 2 + wave + hill);
+          let ripple = 0;
+          for (const ring of rings) {
+            const age = t - ring.at;
+            const gap = Math.hypot(px - ring.x, pz - ring.z) - age * 11;
+            ripple += 3.6 * Math.exp(-(gap * gap) / 3) * (1 - age / 3);
+          }
+          const step = Math.min(1, Math.max(0, (t - start) * 1.1 - Math.hypot(px, pz) * 0.045));
+          const rise = reduced ? 1 : 1 - (1 - step) ** 3;
+          const h = Math.max(0.05, Math.max(0.3, 2 + wave + hill + ripple) * rise);
           const i = x * GRID + z;
           matrix.makeScale(1, h, 1).setPosition(px, 0, pz);
           mesh.setMatrixAt(i, matrix);
@@ -91,11 +109,17 @@ export default function VoxelField({ label }: { label: string }) {
     };
 
     const onMove = (e: PointerEvent) => {
+      lastMove = now;
       const r = el.getBoundingClientRect();
       pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
       ray.setFromCamera(pointer, camera);
       ray.ray.intersectPlane(floor, target);
       target.clampLength(0, 15);
+    };
+
+    const onDown = (e: PointerEvent) => {
+      onMove(e);
+      rings.push({ x: target.x, z: target.z, at: now });
     };
 
     let frame = 0;
@@ -116,6 +140,7 @@ export default function VoxelField({ label }: { label: string }) {
     if (!reduced) {
       seen.observe(el);
       el.addEventListener("pointermove", onMove);
+      el.addEventListener("pointerdown", onDown);
       frame = requestAnimationFrame(loop);
     }
 
@@ -124,6 +149,7 @@ export default function VoxelField({ label }: { label: string }) {
       sizes.disconnect();
       seen.disconnect();
       el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerdown", onDown);
       geometry.dispose();
       material.dispose();
       mesh.dispose();

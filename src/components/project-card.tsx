@@ -1,24 +1,44 @@
-import { ProjectCover } from "@/components/project-cover";
+"use client";
+
 import type { Project } from "@/data/content";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import type { PointerEvent } from "react";
 
 export function ProjectCard({ project, visit }: { project: Project; visit: string }) {
-  const { title, href, image, cover, role, description, tags } = project;
+  const { title, href, image, role, description, tags } = project;
+
+  // The card leans toward the mouse and a light follows it. Styles live in globals.css.
+  const onMove = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width;
+    const y = (e.clientY - box.top) / box.height;
+    const style = e.currentTarget.style;
+    style.setProperty("--x", `${x * 100}%`);
+    style.setProperty("--y", `${y * 100}%`);
+    style.setProperty("--tilt-x", `${(0.5 - y) * 5}deg`);
+    style.setProperty("--tilt-y", `${(x - 0.5) * 5}deg`);
+  };
+  const onLeave = (e: PointerEvent<HTMLElement>) => {
+    e.currentTarget.style.setProperty("--tilt-x", "0deg");
+    e.currentTarget.style.setProperty("--tilt-y", "0deg");
+  };
+
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-brand">
+    <article
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      className="tilt-card group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card hover:border-brand"
+    >
       <div className="relative aspect-video overflow-hidden border-b">
-        {image ? (
-          <Image
-            src={image}
-            alt=""
-            fill
-            sizes="(min-width: 640px) 496px, 100vw"
-            className="object-cover object-left-top"
-          />
-        ) : (
-          cover && <ProjectCover kind={cover} />
-        )}
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="(min-width: 640px) 496px, 100vw"
+          className="object-cover object-left-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+        />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-start justify-between gap-3">
@@ -37,7 +57,7 @@ export function ProjectCard({ project, visit }: { project: Project; visit: strin
           </div>
           {href && (
             <ArrowUpRight
-              className="mt-1 size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-brand"
+              className="mt-1 size-5 shrink-0 text-muted-foreground transition group-hover:text-brand motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
               aria-hidden
             />
           )}

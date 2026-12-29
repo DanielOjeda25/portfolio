@@ -20,8 +20,7 @@ export const SITE = {
 export type Project = {
   title: string;
   href?: string;
-  image?: string;
-  cover?: "engine" | "radar";
+  image: string;
   role: string;
   description: string;
   tags: string[];
@@ -46,7 +45,7 @@ export const CONTENT: Record<Locale, Content> = {
       description:
         "Full stack developer from Argentina working with Next.js, React and Supabase. Available for remote work.",
     },
-    nav: { home: "Home", work: "Experience", projects: "Projects", contact: "Email", theme: "Theme", language: "Español" },
+    nav: { home: "Home", work: "Experience", projects: "Projects", contact: "Email", theme: "Theme", language: "Language" },
     hero: {
       greeting: "Daniel Ojeda",
       headline: "I build web products end to end.",
@@ -63,12 +62,12 @@ export const CONTENT: Record<Locale, Content> = {
         "I started teaching myself to code in 2020 and have worked as a developer since 2022. Today I build software for the DTF textile printing industry and take on freelance web projects.",
         "I'm also in my second year of a software development degree, and Claude and Codex are part of how I work every day.",
       ],
-      teach: "Away from client work I write a 3D engine in C++ and teach 3D on",
+      teach: "Away from client work I teach 3D on",
       teachLink: "my YouTube channel",
     },
     projects: {
       title: "Projects",
-      intro: "Live products and personal work, with the part I was responsible for.",
+      intro: "Live products, with the part I was responsible for.",
       visit: "Open",
       items: [
         {
@@ -79,6 +78,14 @@ export const CONTENT: Record<Locale, Content> = {
           description:
             "Online pre-press editor for textile printing: halftones, AI background removal, vectorization, roll nesting and file checks.",
           tags: ["Next.js", "Python", "Java"],
+        },
+        {
+          title: "DTF Radar",
+          href: "https://dtfradar.com/en",
+          image: "/projects/dtf-radar.webp",
+          role: "Personal project",
+          description: "Price comparison site for DTF printing: 120+ suppliers in Argentina, Mexico and Spain, prices normalized per m² and free tools, in three languages.",
+          tags: [],
         },
         {
           title: "DH LitiGroup",
@@ -105,19 +112,28 @@ export const CONTENT: Record<Locale, Content> = {
           tags: ["Next.js"],
         },
         {
-          title: "MoodEngine",
-          href: "https://github.com/DanielOjeda25/MoodEngine",
-          cover: "engine",
-          role: "Personal project",
-          description: "Open source 3D graphics engine with its own visual editor, written from scratch.",
-          tags: ["C++17", "CMake", "SDL2", "Dear ImGui"],
+          title: "VOI",
+          href: "https://www.voi.com.ar/",
+          image: "/projects/voi.webp",
+          role: "Web development",
+          description: "Online ticketing platform for events in Argentina, with event listings, user accounts and a shopping cart.",
+          tags: [],
         },
         {
-          title: "DTF Radar",
-          cover: "radar",
-          role: "Personal project",
-          description: "Helps print shops find better prices on DTF supplies and puts them in touch with the suppliers.",
+          title: "DTF Europe",
+          href: "https://dtfeurope.eu/",
+          image: "/projects/dtf-europe.webp",
+          role: "Website maintenance",
+          description: "B2B online store for custom DTF transfers, shipping across the European Union and available in 22 languages.",
           tags: [],
+        },
+        {
+          title: "DTF Barcelona",
+          href: "https://dtfbarcelona.es/",
+          image: "/projects/dtf-barcelona.webp",
+          role: "Website maintenance",
+          description: "Online store for DTF printing by the metre in Spain and Portugal, with an editor to upload and lay out designs.",
+          tags: ["WordPress", "WooCommerce"],
         },
       ],
     },
@@ -129,8 +145,8 @@ export const CONTENT: Record<Locale, Content> = {
           role: "Developer",
           period: "2025 – Present",
           points: [
-            "Build tools that support the operations of a DTF printing company, including internal management software.",
-            "Work on an AI ordering assistant, with side-by-side testing of two models.",
+            "I build the tools the company uses in its daily operations, including its internal management software.",
+            "I work on an AI ordering assistant and ran side-by-side tests of two models.",
           ],
         },
         {
@@ -138,20 +154,20 @@ export const CONTENT: Record<Locale, Content> = {
           href: "https://cruznegradev.com/",
           role: "Freelance web developer",
           period: "2024 – Present",
-          points: ["Developed Landor Latam, DH LitiGroup and BBLOOM."],
+          points: ["I developed the frontend of Landor Latam and BBLOOM, and both the frontend and backend of DH LitiGroup."],
         },
         {
           company: "SUSA Servicios Urbanos",
           href: "https://www.su-sa.com.ar/inicio",
           role: "Developer",
           period: "2022 – 2023",
-          points: ["Developed bus tracking software for a passenger transport company."],
+          points: ["I developed bus tracking software for a passenger transport company."],
         },
         {
           company: "Bamana S.R.L.",
           role: "Developer",
           period: "2022 (5 months)",
-          points: ["Built a web module, maintained the company platform and created internal mobile apps."],
+          points: ["I built a web module, maintained the company platform and created internal mobile apps."],
         },
       ],
     },
@@ -186,7 +202,7 @@ export const CONTENT: Record<Locale, Content> = {
       description:
         "Desarrollador full stack de Argentina. Trabajo con Next.js, React y Supabase. Disponible para trabajo remoto.",
     },
-    nav: { home: "Inicio", work: "Experiencia", projects: "Proyectos", contact: "Correo", theme: "Tema", language: "English" },
+    nav: { home: "Inicio", work: "Experiencia", projects: "Proyectos", contact: "Correo", theme: "Tema", language: "Idioma" },
     hero: {
       greeting: "Daniel Ojeda",
       headline: "Creo productos web de punta a punta.",
@@ -203,12 +219,12 @@ export const CONTENT: Record<Locale, Content> = {
         "Empecé a programar por mi cuenta en 2020 y trabajo como desarrollador desde 2022. Hoy hago software para la industria de impresión textil DTF y proyectos web como freelance.",
         "También curso el segundo año de la tecnicatura en desarrollo de software, y uso Claude y Codex en mi trabajo diario.",
       ],
-      teach: "Fuera del trabajo escribo un motor 3D en C++ y enseño 3D en",
+      teach: "Fuera del trabajo enseño 3D en",
       teachLink: "mi canal de YouTube",
     },
     projects: {
       title: "Proyectos",
-      intro: "Productos en línea y trabajos personales, con la parte que estuvo a mi cargo.",
+      intro: "Productos en línea, con la parte que estuvo a mi cargo.",
       visit: "Abrir",
       items: [
         {
@@ -219,6 +235,14 @@ export const CONTENT: Record<Locale, Content> = {
           description:
             "Editor online de preimpresión textil: tramado, eliminación de fondos con IA, vectorización, armado de rollos y control de archivos.",
           tags: ["Next.js", "Python", "Java"],
+        },
+        {
+          title: "DTF Radar",
+          href: "https://dtfradar.com/es",
+          image: "/projects/dtf-radar.webp",
+          role: "Proyecto personal",
+          description: "Comparador de precios de impresión DTF: más de 120 proveedores de Argentina, México y España, precios normalizados por m² y herramientas gratis, en tres idiomas.",
+          tags: [],
         },
         {
           title: "DH LitiGroup",
@@ -245,19 +269,28 @@ export const CONTENT: Record<Locale, Content> = {
           tags: ["Next.js"],
         },
         {
-          title: "MoodEngine",
-          href: "https://github.com/DanielOjeda25/MoodEngine",
-          cover: "engine",
-          role: "Proyecto personal",
-          description: "Motor gráfico 3D de código abierto con su propio editor visual, escrito desde cero.",
-          tags: ["C++17", "CMake", "SDL2", "Dear ImGui"],
+          title: "VOI",
+          href: "https://www.voi.com.ar/",
+          image: "/projects/voi.webp",
+          role: "Desarrollo web",
+          description: "Plataforma argentina de venta de entradas para eventos, con cartelera, cuentas de usuario y carrito de compra.",
+          tags: [],
         },
         {
-          title: "DTF Radar",
-          cover: "radar",
-          role: "Proyecto personal",
-          description: "Ayuda a los talleres a conseguir mejores precios en insumos DTF y los pone en contacto con los proveedores.",
+          title: "DTF Europe",
+          href: "https://dtfeurope.eu/",
+          image: "/projects/dtf-europe.webp",
+          role: "Mantenimiento web",
+          description: "Tienda online B2B de transfers DTF personalizados, con envíos a toda la Unión Europea y disponible en 22 idiomas.",
           tags: [],
+        },
+        {
+          title: "DTF Barcelona",
+          href: "https://dtfbarcelona.es/",
+          image: "/projects/dtf-barcelona.webp",
+          role: "Mantenimiento web",
+          description: "Tienda online de impresión DTF por metros para España y Portugal, con un editor para subir y acomodar los diseños.",
+          tags: ["WordPress", "WooCommerce"],
         },
       ],
     },
@@ -269,8 +302,8 @@ export const CONTENT: Record<Locale, Content> = {
           role: "Desarrollador",
           period: "2025 – Actualidad",
           points: [
-            "Programo herramientas para la operación de una empresa de impresión DTF, incluido software de gestión interna.",
-            "Trabajo en un asistente de pedidos con IA, con pruebas comparativas entre dos modelos.",
+            "Programo las herramientas que la empresa usa en su operación diaria, incluido su software de gestión interna.",
+            "Trabajo en un asistente de pedidos con IA e hice pruebas comparativas entre dos modelos.",
           ],
         },
         {
@@ -278,20 +311,20 @@ export const CONTENT: Record<Locale, Content> = {
           href: "https://cruznegradev.com/",
           role: "Desarrollador web freelance",
           period: "2024 – Actualidad",
-          points: ["Desarrollo de Landor Latam, DH LitiGroup y BBLOOM."],
+          points: ["Desarrollé el frontend de Landor Latam y BBLOOM, y tanto el frontend como el backend de DH LitiGroup."],
         },
         {
           company: "SUSA Servicios Urbanos",
           href: "https://www.su-sa.com.ar/inicio",
           role: "Desarrollador",
           period: "2022 – 2023",
-          points: ["Desarrollo de un software de seguimiento de autobuses para una empresa de transporte de pasajeros."],
+          points: ["Desarrollé un software de seguimiento de autobuses para una empresa de transporte de pasajeros."],
         },
         {
           company: "Bamana S.R.L.",
           role: "Desarrollador",
           period: "2022 (5 meses)",
-          points: ["Desarrollo de un módulo web, mantenimiento de la plataforma y creación de apps móviles internas."],
+          points: ["Desarrollé un módulo web, me encargué del mantenimiento de la plataforma y creé aplicaciones móviles internas."],
         },
       ],
     },

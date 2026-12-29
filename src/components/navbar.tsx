@@ -67,13 +67,6 @@ export default function Navbar() {
           </Item>
         ))}
         <Separator orientation="vertical" className="m-auto h-2/3 w-px bg-border" />
-        <Item label={t.language}>
-          <a href={spanish ? "/" : "/es"} hrefLang={spanish ? "en" : "es"} aria-label={t.language}>
-            <DockIcon className={iconClass}>
-              <span className="text-xs font-semibold">{spanish ? "EN" : "ES"}</span>
-            </DockIcon>
-          </a>
-        </Item>
         <Item label={t.theme}>
           <DockIcon className={iconClass}>
             <ModeToggle label={t.theme} className="size-full cursor-pointer" />

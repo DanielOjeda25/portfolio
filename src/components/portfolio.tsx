@@ -1,9 +1,12 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { ProjectCard } from "@/components/project-card";
+import { TechStrip } from "@/components/tech-strip";
+import { Timeline } from "@/components/timeline";
 import { Button } from "@/components/ui/button";
 import { VoxelScene } from "@/components/voxel-scene";
 import { CONTENT, SITE, type Locale } from "@/data/content";
 import { Download, Mail, MapPin } from "lucide-react";
+import { Fragment } from "react";
 
 const heading = "text-2xl font-semibold tracking-tight";
 
@@ -12,16 +15,28 @@ export function Portfolio({ locale }: { locale: Locale }) {
   return (
     <main lang={locale} className="mx-auto flex max-w-5xl flex-col gap-20 px-6 pb-32">
       <section id="top" className="lg:flex lg:min-h-[88vh] lg:flex-row-reverse lg:items-center lg:gap-8">
-        <div className="-mx-6 h-[300px] sm:h-[380px] lg:mx-0 lg:-mr-24 lg:h-[520px] lg:flex-1">
+        <div className="-mx-6 mt-10 h-[300px] sm:h-[380px] lg:mx-0 lg:mt-0 lg:-mr-24 lg:h-[520px] lg:flex-1">
           <VoxelScene label={t.hero.scene} />
         </div>
-        <BlurFade className="lg:w-[27rem] lg:shrink-0">
-          <p className="text-lg text-muted-foreground">{t.hero.greeting}</p>
+        <div className="lg:w-[27rem] lg:shrink-0">
+          <p className="rise text-lg text-muted-foreground">{t.hero.greeting}</p>
           <h1 className="mt-1 max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
-            {t.hero.headline}
+            {t.hero.headline.split(" ").map((word, i) => (
+              <Fragment key={i}>
+                {i > 0 && " "}
+                <span className="rise inline-block" style={{ animationDelay: `${120 + i * 70}ms` }}>
+                  {word}
+                </span>
+              </Fragment>
+            ))}
           </h1>
-          <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">{t.hero.intro}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <p
+            className="rise mt-5 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground"
+            style={{ animationDelay: "560ms" }}
+          >
+            {t.hero.intro}
+          </p>
+          <div className="rise mt-7 flex flex-wrap gap-3" style={{ animationDelay: "680ms" }}>
             <Button asChild size="lg">
               <a href={t.hero.cvHref} download>
                 <Download className="mr-2 size-4" aria-hidden />
@@ -32,12 +47,17 @@ export function Portfolio({ locale }: { locale: Locale }) {
               <a href="#projects">{t.hero.projects}</a>
             </Button>
           </div>
-          <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+          <p
+            className="rise mt-6 flex items-center gap-2 text-sm text-muted-foreground"
+            style={{ animationDelay: "800ms" }}
+          >
             <MapPin className="size-4 shrink-0" aria-hidden />
             {t.hero.location}
           </p>
-        </BlurFade>
+        </div>
       </section>
+
+      <TechStrip items={t.skills.groups.flatMap((group) => group.items)} />
 
       <section id="projects" className="flex flex-col gap-6">
         <div>
@@ -45,8 +65,8 @@ export function Portfolio({ locale }: { locale: Locale }) {
           <p className="mt-1 text-muted-foreground">{t.projects.intro}</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          {t.projects.items.map((project) => (
-            <BlurFade key={project.title} inView className="h-full">
+          {t.projects.items.map((project, i) => (
+            <BlurFade key={project.title} inView delay={(i % 2) * 0.1} className="h-full">
               <ProjectCard project={project} visit={t.projects.visit} />
             </BlurFade>
           ))}
@@ -55,35 +75,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
 
       <section id="work" className="flex flex-col gap-6">
         <h2 className={heading}>{t.work.title}</h2>
-        <ol className="divide-y border-y">
-          {t.work.items.map((job) => (
-            <li key={job.company} className="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[11rem_1fr]">
-              <p className="text-sm tabular-nums text-muted-foreground sm:pt-0.5">{job.period}</p>
-              <div>
-                <h3 className="font-semibold">
-                  {job.href ? (
-                    <a
-                      href={job.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline decoration-border underline-offset-4 hover:decoration-brand"
-                    >
-                      {job.company}
-                    </a>
-                  ) : (
-                    job.company
-                  )}
-                </h3>
-                <p className="text-sm text-brand">{job.role}</p>
-                {job.points.map((point) => (
-                  <p key={point} className="mt-2 max-w-prose leading-relaxed text-muted-foreground">
-                    {point}
-                  </p>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ol>
+        <Timeline items={t.work.items} />
       </section>
 
       <section id="about" className="grid gap-12 sm:grid-cols-2">
