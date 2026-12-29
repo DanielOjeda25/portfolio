@@ -86,18 +86,6 @@ export function Portfolio({ locale }: { locale: Locale }) {
               {p}
             </p>
           ))}
-          <p className="text-pretty leading-relaxed text-muted-foreground">
-            {t.about.teach}{" "}
-            <a
-              href={SITE.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-foreground underline decoration-brand underline-offset-4"
-            >
-              {t.about.teachLink}
-            </a>
-            .
-          </p>
         </div>
         <div className="flex flex-col gap-4">
           <h2 className={heading}>{t.skills.title}</h2>

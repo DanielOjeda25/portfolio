@@ -12,7 +12,6 @@ export const SITE = {
   url: vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000",
   email: "danielalejandroojeda03@gmail.com",
   github: "https://github.com/DanielOjeda25",
-  youtube: "https://www.youtube.com/@Tr3sdy",
   // Set the URL when the account is available again and the link shows up by itself.
   linkedin: "",
 };
@@ -30,7 +29,7 @@ type Content = {
   meta: { title: string; description: string };
   nav: { home: string; work: string; projects: string; contact: string; theme: string; language: string };
   hero: { greeting: string; headline: string; intro: string; location: string; cv: string; cvHref: string; projects: string; scene: string };
-  about: { title: string; paragraphs: string[]; teach: string; teachLink: string };
+  about: { title: string; paragraphs: string[]; };
   projects: { title: string; intro: string; visit: string; items: Project[] };
   work: { title: string; items: { company: string; href?: string; role: string; period: string; points: string[] }[] };
   skills: { title: string; groups: { name: string; items: string[] }[] };
@@ -62,8 +61,6 @@ export const CONTENT: Record<Locale, Content> = {
         "I started teaching myself to code in 2020 and have worked as a developer since 2022. Today I build software for the DTF textile printing industry and take on freelance web projects.",
         "I'm also in my second year of a software development degree, and Claude and Codex are part of how I work every day.",
       ],
-      teach: "Away from client work I teach 3D on",
-      teachLink: "my YouTube channel",
     },
     projects: {
       title: "Projects",
@@ -219,8 +216,6 @@ export const CONTENT: Record<Locale, Content> = {
         "Empecé a programar por mi cuenta en 2020 y trabajo como desarrollador desde 2022. Hoy hago software para la industria de impresión textil DTF y proyectos web como freelance.",
         "También curso el segundo año de la tecnicatura en desarrollo de software, y uso Claude y Codex en mi trabajo diario.",
       ],
-      teach: "Fuera del trabajo enseño 3D en",
-      teachLink: "mi canal de YouTube",
     },
     projects: {
       title: "Proyectos",
